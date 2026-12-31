@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ビール桃の福笑い</title>
+<meta name="description" content="目隠しでビール桃の顔を作る福笑い。1人でも、4人まで回しても遊べます。">
+<meta property="og:title" content="ビール桃の福笑い">
+<meta property="og:description" content="目隠しでビール桃の顔を作ろう。登録なし、ブラウザですぐ遊べます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ataro2764.github.io/nasuhakusai-molkky/fukuwarai/">
+<meta property="og:image" content="https://ataro2764.github.io/nasuhakusai-molkky/fukuwarai/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c2f63">
+<link rel="icon" href="img/mouth3.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Zen+Old+Mincho:wght@700;900&display=swap">
+<style>
+/* 畳に和紙の台紙、藍の豆絞り、朱塗りの盆 */
+:root{color-scheme:light;--ai:#1c2f63;--shu:#b3201b;--sumi:#1d1512;--kami:#fbf3e0;
+--brush:"Yuji Boku","Hiragino Mincho ProN","Noto Serif JP",serif;--body:"Zen Old Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:#6d5d2c;color:var(--sumi);font:700 16px/1.5 var(--body);overscroll-behavior:none}
+#app{position:relative;height:100vh;height:100dvh;width:min(100vw,60vh);margin:0 auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+button,a.btn{font:900 17px/1.2 var(--body);color:var(--sumi);background:var(--kami);border:2px solid var(--sumi);border-radius:8px;min-height:48px;padding:8px 14px;cursor:pointer;text-decoration:none;display:flex;align-items:center;justify-content:center;text-align:center}
+button:focus-visible,a:focus-visible{outline:3px solid var(--ai);outline-offset:2px}
+button:active,a.btn:active{transform:translateY(2px)}
+.main{background:var(--shu);color:#fff;border-color:var(--shu)}
+#hud{position:absolute;inset:0 0 auto;display:flex;gap:8px;align-items:center;justify-content:space-between;padding:calc(8px + env(safe-area-inset-top)) 10px 8px;pointer-events:none;z-index:3}
+#hud>*{pointer-events:auto}
+#who{font:400 24px/1.1 var(--brush);background:var(--kami);padding:6px 12px;border-radius:8px;pointer-events:none;margin-right:auto}
+#mute{width:48px;padding:0}
+#mute svg{width:24px;height:24px}
+.panel{position:absolute;inset:auto 0 0;padding:14px 16px calc(14px + env(safe-area-inset-bottom));background:var(--kami);display:grid;gap:10px;z-index:2;box-shadow:0 -4px 14px #0004}
+h1{position:absolute;inset:calc(24px + env(safe-area-inset-top)) 0 auto;margin:0;text-align:center;font:400 min(19vw,11.4vh)/1 var(--brush);color:var(--shu);z-index:1;pointer-events:none}
+h1 small{display:block;font-size:.36em;color:var(--sumi);line-height:1.2}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:6px;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+legend{padding:0 0 3px;font-size:15px;line-height:1.3}
+fieldset label{position:relative}
+fieldset input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+fieldset span{display:flex;align-items:center;justify-content:center;min-height:44px;border:2px solid #1d151255;border-radius:8px;font-size:16px;line-height:1.2;text-align:center}
+fieldset input:checked+span{background:var(--ai);border-color:var(--ai);color:#fff}
+fieldset input:focus-visible+span{outline:3px solid var(--shu);outline-offset:2px}
+#modeNote{margin:0;font-size:14px;line-height:1.45;min-height:2.9em}
+.row{display:flex;gap:8px}.row>*{flex:1}
+#rname{font:400 31px/1.15 var(--brush);margin:0;text-wrap:balance}
+#rline{display:flex;gap:12px;align-items:center}
+#rscore{flex:none;text-align:center;color:var(--shu);font-size:13px;line-height:1.1}
+#rscore b{display:block;font:900 44px/1 var(--body);font-variant-numeric:tabular-nums}
+#rtext{margin:4px 0 0;font-size:15px;line-height:1.4}
+#pass{position:absolute;inset:0;z-index:4;display:grid;align-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:var(--ai);color:#fff}
+#pass h2{font:400 54px/1.1 var(--brush);margin:0}#pass p{margin:0;font-size:18px;max-width:18em}
+#pass button{width:min(100%,280px)}
+#gal h2{font:400 34px/1.1 var(--brush);margin:0;text-align:center}
+#load{position:absolute;inset:0;display:grid;place-items:center;font:400 30px var(--brush);background:var(--kami);z-index:9}
+#live{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="c" aria-label="福笑いの盤面"></canvas>
+<h1 id="ttl"><small>ビール桃の</small>福笑い</h1>
+<div id="hud" hidden><div id="who"></div><button id="peek">チラ見 あと1回</button><button id="mute" aria-label="音を消す"></button></div>
+<section class="panel" id="title">
+<fieldset id="fp"><legend>人数</legend>
+<label><input type="radio" name="n" value="1" checked><span>1人</span></label><label><input type="radio" name="n" value="2"><span>2人</span></label><label><input type="radio" name="n" value="3"><span>3人</span></label><label><input type="radio" name="n" value="4"><span>4人</span></label></fieldset>
+<fieldset id="fm"><legend>目隠し</legend>
+<label><input type="radio" name="m" value="cloth" checked><span>画面に手ぬぐい</span></label><label><input type="radio" name="m" value="eyes"><span>自分で目をつぶる</span></label></fieldset>
+<p id="modeNote"></p>
+<button class="main" id="start">はじめる</button>
+</section>
+<section class="panel" id="result" hidden>
+<div id="rline"><div id="rscore">美桃度<b id="rnum">0</b>点</div><div><h2 id="rname"></h2><p id="rtext"></p></div></div>
+<div class="row"><button id="share">画像を送る</button><button class="main" id="next">もう一回</button></div>
+<a class="btn" id="back" href="https://ataro2764.github.io/nasuhakusai-molkky/shogatsu/">ほかの正月あそび</a>
+</section>
+<section class="panel" id="gal" hidden>
+<h2>みんなの桃</h2>
+<div class="row"><button id="gshare">画像を送る</button><button class="main" id="again">もう一回</button></div>
+<a class="btn" href="https://ataro2764.github.io/nasuhakusai-molkky/shogatsu/">ほかの正月あそび</a>
+</section>
+<div id="pass" hidden><h2 id="ph"></h2><p id="pp"></p><button id="pgo">はじめる</button></div>
+<div id="live" aria-live="polite"></div>
+<div id="load">支度中</div>
+</div>
+<script src="game.js"></script>
+</body>
+</html>
