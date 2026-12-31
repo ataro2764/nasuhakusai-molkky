@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ナスハクサイ神社のおみくじ</title>
+<meta name="claude:search" content="ナスの筒を振ってくじ棒を出し、縦書きのおみくじで2027年の運勢を読む日本語のページ。1日1回。結果は画像にでき、ハクサイに結べる。夜明けの神社に桃の神主がいる3D風の絵。omikuji fortune slip。">
+<meta name="description" content="ナスの筒を振って2027年の運勢を引く。1日1回、ビール桃の神主が読み上げます。">
+<meta property="og:title" content="ナスハクサイ神社のおみくじ">
+<meta property="og:description" content="ナスの筒を振って2027年の運勢を。登録なし、1日1回引けます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ataro2764.github.io/nasuhakusai-molkky/omikuji/">
+<meta property="og:image" content="https://ataro2764.github.io/nasuhakusai-molkky/omikuji/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2b1836">
+<link rel="icon" href="img/icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Zen+Old+Mincho:wght@700;900&display=swap">
+<style>
+:root{color-scheme:dark;--night:#2b1836;--shu:#b3200e;--paper:#fbf5e6;--sumi:#1d1412;
+--brush:"Yuji Boku","Hiragino Mincho ProN","Noto Serif JP",serif;--body:"Zen Old Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--night);color:var(--paper);font:700 16px/1.5 var(--body);overscroll-behavior:none}
+button,a{font:inherit;color:inherit;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+#app{position:relative;height:100vh;height:100dvh;width:min(100vw,58dvh);margin:0 auto;overflow:hidden;user-select:none;-webkit-user-select:none;container-type:size}
+#bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;transition:filter .5s,transform .7s cubic-bezier(.2,.7,.2,1);transform-origin:50% 45%}
+.away #bg{filter:blur(7px) brightness(.62);transform:scale(1.12)}
+header{position:absolute;inset:0 0 auto;padding-top:calc(1.6cqh + env(safe-area-inset-top));text-align:center;color:#fff;text-shadow:0 2px 14px #3b2344,0 1px 3px #3b2344aa;pointer-events:none}
+h1{margin:0;font:400 min(19cqw,10cqh)/1 var(--brush)}
+header p{margin:0 0 .3cqh;font:400 min(6cqw,3.1cqh)/1.2 var(--brush)}
+#tools{position:absolute;top:calc(8px + env(safe-area-inset-top));left:8px;right:8px;display:flex;justify-content:space-between;z-index:9;pointer-events:none}
+#tools>*{width:44px;height:44px;border-radius:50%;background:#2b1836a0;display:grid;place-items:center;pointer-events:auto;padding:0}
+svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.off .on{display:none}
+#peach{position:absolute;left:50%;bottom:calc(max(132px,18cqh) + env(safe-area-inset-bottom));height:min(44cqh,84cqw);translate:-50% 0;transform-origin:50% 100%;filter:drop-shadow(0 10px 8px #1a0e2299);transition:opacity .3s,scale .3s;animation:br 3.4s ease-in-out infinite alternate}
+#peach img{display:block;height:100%;width:auto}
+#peach img:not(.show){display:none}
+@keyframes br{to{transform:scale(1.012,.985)}}
+.foot{position:absolute;inset:auto 0 0;padding:0 16px calc(16px + env(safe-area-inset-bottom));display:grid;gap:10px;justify-items:center}
+.sayp{margin:0;max-width:100%;padding:8px 18px 9px;border-radius:6px;background:var(--paper);color:var(--sumi);font-size:17px;text-align:center;text-wrap:balance;box-shadow:0 4px 14px #1a0e2288}
+.main{width:100%;max-width:340px;min-height:60px;border-radius:10px;background:var(--shu);color:#fff;font:400 28px/1.2 var(--brush);box-shadow:inset 0 0 0 2px #ffffff30,0 5px 0 #6d1006,0 10px 20px #1a0e2288;transition:transform .1s}
+.main:active{transform:translateY(4px)}
+.sub{min-height:48px;padding:8px 18px;border-radius:10px;background:#2b1836d9;color:#fff;font-size:17px;box-shadow:inset 0 0 0 1px #ffffff40}
+/* 振る */
+#shake{position:absolute;inset:0;touch-action:none;cursor:grab}
+#rig{position:absolute;left:50%;top:6cqh;height:62cqh;aspect-ratio:440/1160;translate:-50% 0;will-change:transform}
+#rig img{position:absolute;inset:0;width:100%;height:100%;z-index:2;pointer-events:none;filter:drop-shadow(0 16px 18px #0008)}
+#stick{position:absolute;left:50%;top:55%;width:13%;height:44.2%;translate:-50% 0;border-radius:0 0 7px 7px;z-index:1;
+background:linear-gradient(90deg,#8f6a34,#e9cf95 22%,#f4e2b4 48%,#d9b874 76%,#8a622c);color:var(--sumi);display:flex;align-items:end;justify-content:center;padding-bottom:3cqh;box-shadow:inset 0 -14px 0 #b3200e}
+#stick span{writing-mode:vertical-rl;font:400 min(6.6cqw,3.4cqh)/1 var(--brush);white-space:nowrap}
+#hint{position:absolute;left:0;right:0;bottom:calc(20px + env(safe-area-inset-bottom));text-align:center;pointer-events:none;font:400 30px/1.25 var(--brush);text-shadow:0 2px 10px #000}
+#hint small{display:block;font:700 16px/1.4 var(--body)}
+/* お告げ */
+#rank{position:absolute;left:0;right:0;top:5cqh;text-align:center;font:400 min(46cqw,24cqh)/1 var(--brush);color:#fff;text-shadow:0 0 30px #b3200e,0 6px 18px #000a;pointer-events:none}
+#rank.bad{text-shadow:0 0 30px #24408a,0 6px 18px #000a}
+#slip{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:calc(56px + env(safe-area-inset-top)) 10px calc(12px + env(safe-area-inset-bottom))}
+#paper{position:relative;width:min(100%,calc((100cqh - 208px)*1080/1720));aspect-ratio:1080/1720;perspective:900px;filter:drop-shadow(0 12px 22px #0009)}
+#paper img{position:absolute;inset:0;width:100%;height:100%;-webkit-user-select:auto;user-select:auto}
+#paper i{position:absolute;left:0;right:0;height:25.1%;background-size:100% 400%;transform-origin:50% 0;backface-visibility:hidden}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:10px;width:100%;max-width:400px}
+.row .main{font-size:23px;min-height:56px}.row .sub{background:#fbf5e6;color:var(--sumi);font:400 min(20px,5cqw)/1.2 var(--brush);min-height:56px;padding:8px 6px;white-space:nowrap}
+#close{min-height:44px;padding:6px 20px;background:none;text-decoration:underline;text-underline-offset:4px;font-size:16px}
+/* 結ぶ */
+#tree{position:absolute;left:50%;top:9cqh;height:min(64cqh,112cqw);aspect-ratio:720/860;translate:-50% 0}
+#tree>img{position:absolute;inset:0;width:100%;height:100%;filter:drop-shadow(0 16px 18px #0007)}
+#tree .k{position:absolute;inset:auto;width:19%;height:auto;translate:-50% -30%;filter:drop-shadow(0 3px 3px #0007)}
+#tie h2{position:absolute;top:calc(14px + env(safe-area-inset-top));left:0;right:0;margin:0;text-align:center;font:400 27px/1.2 var(--brush);pointer-events:none;text-shadow:0 2px 8px #000}
+.fx{position:absolute;top:-4%;width:11px;height:15px;pointer-events:none}
+@media (prefers-reduced-motion:reduce){#peach{animation:none}#bg{transition:none}}
+</style>
+</head>
+<body>
+<main id="app">
+<img id="bg" src="img/shrine.jpg" alt="">
+<div id="peach"><img class="show" data-p="idle" src="img/peach_idle.webp" alt="ビールを持った桃の神主"><img data-p="drink" src="img/peach_drink.webp" alt=""><img data-p="happy" src="img/peach_happy.webp" alt=""><img data-p="katsu" src="img/peach_katsu.webp" alt=""></div>
+<section id="home">
+<header><p>ナスハクサイ神社</p><h1>おみくじ</h1></header>
+<div class="foot"><p id="say" class="sayp" aria-live="polite"></p><button class="main" id="go"></button></div>
+</section>
+<section id="shake" hidden>
+<div id="rig" tabindex="0" role="button" aria-label="ナスの筒を振る"><div id="stick"><span></span></div><img src="img/tube.webp" alt=""></div>
+<p id="hint" style="margin:0"></p>
+</section>
+<div id="rank" role="status" hidden></div>
+<section id="slip" hidden>
+<div id="paper"></div>
+<div class="row"><button class="main" id="share">画像で送る</button><button class="sub" id="tieb">ハクサイに結ぶ</button></div>
+<button id="close">神社へ戻る</button>
+</section>
+<section id="tie" hidden>
+<h2>御神木ハクサイ</h2><div id="tree"><img src="img/hakusai.webp" alt="しめ縄を巻いた大きなハクサイ"></div>
+<div class="foot"><p id="say2" class="sayp"></p><button class="main" id="tieok">神社へ戻る</button></div>
+</section>
+<div id="tools"><a href="../shogatsu/" aria-label="正月あそびのページへ"><svg viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></svg></a>
+<button id="snd" aria-label="音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z"/><path class="on" d="M15.5 9a4 4 0 010 6M18 6.5a8 8 0 010 11"/></svg></button></div>
+</main>
+<script src="data.js"></script>
+<script src="omikuji.js"></script>
+</body>
+</html>
