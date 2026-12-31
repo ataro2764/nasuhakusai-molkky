@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ナスハクサイの正月あそび</title>
+<meta name="description" content="除夜の鐘、凧揚げ、羽子板、コマ回し。ナスとハクサイとビール桃の正月ゲーム4本。">
+<meta property="og:title" content="ナスハクサイの正月あそび">
+<meta property="og:description" content="除夜の鐘、凧揚げ、羽子板、コマ回し。登録なし、ブラウザですぐ遊べます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ataro2764.github.io/nasuhakusai-molkky/shogatsu/">
+<meta property="og:image" content="https://ataro2764.github.io/nasuhakusai-molkky/shogatsu/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#9e1f1a">
+<link rel="icon" href="../joya/img/nasu.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Zen+Old+Mincho:wght@700&display=swap">
+<style>
+/* 花札を4枚並べた見立て。赤い毛氈に黒縁の札 */
+:root{color-scheme:dark;--shu:#9e1f1a;--sumi:#17110f;--paper:#fff3dc;
+--brush:"Yuji Boku","Hiragino Mincho ProN","Noto Serif JP",serif;--body:"Zen Old Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+body{margin:0;min-height:100vh;min-height:100dvh;background:var(--shu);color:var(--paper);font:700 14px/1.45 var(--body);
+display:flex;flex-direction:column;justify-content:center;gap:18px;
+padding:calc(20px + env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom))}
+h1{margin:0;text-align:center;font:400 clamp(38px,11.5vw,64px)/1.1 var(--brush);text-wrap:balance}
+h1 small{display:block;font-size:.5em;margin-bottom:4px}
+nav{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;width:100%;max-width:560px;margin:0 auto}
+a{display:flex;flex-direction:column;color:inherit;text-decoration:none;background:var(--sumi);border:5px solid var(--sumi);border-radius:10px;overflow:hidden;box-shadow:0 4px 10px #3a060480;transition:transform .15s}
+a:active{transform:scale(.97)}
+a:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+img{display:block;width:100%;height:auto;aspect-ratio:720/828;object-fit:cover;border-radius:5px}
+span{padding:8px 4px 7px;text-align:center}
+b{display:block;font:400 28px/1.2 var(--brush)}
+@media (hover:hover){a:hover{transform:translateY(-4px)}}
+@media (min-width:800px){nav{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1120px;gap:18px}body{gap:32px}}
+@media (prefers-reduced-motion:reduce){a{transition:none}}
+</style>
+</head>
+<body>
+<h1><small>ナスハクサイの</small>正月あそび</h1>
+<nav aria-label="ゲームを選ぶ">
+<a href="../joya/"><img src="img/joya.webp" width="720" height="828" alt=""><span><b>除夜の鐘</b>108回突いて煩悩退治</span></a>
+<a href="../takoage/"><img src="img/takoage.webp" width="720" height="828" alt=""><span><b>凧揚げ</b>富士を越える凧合戦</span></a>
+<a href="../hagoita/"><img src="img/hagoita.webp" width="720" height="828" alt=""><span><b>羽子板</b>ビール桃と打ち合い</span></a>
+<a href="../koma/"><img src="img/koma.webp" width="720" height="828" alt=""><span><b>コマ回し</b>三つどもえの喧嘩独楽</span></a>
+</nav>
+</body>
+</html>
