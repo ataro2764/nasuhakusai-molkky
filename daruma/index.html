@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>ハクサイだるま落とし</title>
+<meta name="claude:search" content="だるま落としのゲーム。ハクサイの輪切りをナスの木づちで横に払って抜き、ビールを持っただるま姿の桃をこぼさず床まで下ろす。全八段、ふつうと鬼。正月の和室の3D風の絵。Daruma otoshi, a physics tower game.">
+<meta name="description" content="ハクサイの輪切りをナスの木づちで抜いて、ビール桃のだるまをこぼさず床まで下ろすゲーム。">
+<meta property="og:title" content="ハクサイだるま落とし">
+<meta property="og:description" content="ナスの木づちでハクサイを抜き、ビール桃をこぼさず床まで。登録なし、ブラウザですぐ遊べます。">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ataro2764.github.io/nasuhakusai-molkky/daruma/">
+<meta property="og:image" content="https://ataro2764.github.io/nasuhakusai-molkky/daruma/img/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2a1510">
+<link rel="icon" href="img/m_normal.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Yuji+Boku&family=Zen+Old+Mincho:wght@700;900&display=swap">
+<style>
+:root{color-scheme:dark;--dark:#1d0f0b;--paper:#fff3dc;--shu:#c1281b;--kin:#f0b548;
+--brush:"Yuji Boku","Hiragino Mincho ProN","Noto Serif JP",serif;--body:"Zen Old Mincho","Hiragino Mincho ProN","Noto Serif JP",serif}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0;overflow:hidden;background:var(--dark);color:var(--paper);font:700 16px/1.45 var(--body);overscroll-behavior:none}
+button{font:inherit;color:inherit;border:0;cursor:pointer;touch-action:manipulation}
+button:focus-visible,a:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#app{position:relative;height:100vh;height:100dvh;width:min(100vw,60vh);width:min(100vw,60dvh);margin:0 auto;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none}
+canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#hud{position:absolute;inset:0 0 auto;padding:calc(8px + env(safe-area-inset-top)) 12px 22px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:10px;align-items:center;pointer-events:none;background:linear-gradient(#1d0f0be6 30%,#1d0f0b00)}
+#lv{font:400 28px/1.1 var(--brush);white-space:nowrap}
+#beer{position:relative;height:30px;border-radius:6px;background:#0008;box-shadow:inset 0 0 0 2px #fff6;overflow:hidden}
+#beer i{position:absolute;inset:2px;border-radius:4px;transform-origin:left;background:linear-gradient(#ffd267,#e08a10);border-right:9px solid #fffaf0}
+#beer b{position:absolute;inset:0;text-align:center;font:900 17px/30px var(--body);font-variant-numeric:tabular-nums;color:#fff;text-shadow:0 0 3px #3a1a00,0 1px 4px #3a1a00,0 0 6px #3a1a00}
+#beer.low{animation:low .4s infinite alternate}@keyframes low{to{box-shadow:inset 0 0 0 2px #fff,0 0 14px #ff4a2a}}
+#hud button{width:44px;height:44px;border-radius:50%;background:#1d0f0bb0;display:grid;place-items:center;pointer-events:auto}
+#hud button+button{margin-left:-4px}
+#hud svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.off .on{display:none}:not(.off)>svg .mute{display:none}
+#tip{position:absolute;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom));text-align:center;font-size:18px;pointer-events:none;text-shadow:0 1px 3px #000,0 0 10px #000;transition:opacity .4s}
+.ov{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;padding:calc(20px + env(safe-area-inset-top)) 18px calc(16px + env(safe-area-inset-bottom));text-align:center;overflow:auto;touch-action:pan-y}
+#title{background:linear-gradient(#1d0f0bcc 0,#1d0f0b00 34%,#1d0f0b00 52%,#1d0f0bf0 74%)}
+h1{font:400 clamp(44px,14.4vw,62px)/1.06 var(--brush);margin:0;text-shadow:0 3px 14px #000}h1 small{display:block;font-size:.52em}
+.ov p{margin:6px 0 0;text-shadow:0 1px 6px #000}
+.sp{flex:1}
+.dan{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;width:100%;max-width:430px;margin:8px 0}
+.dan button{min-height:52px;border-radius:8px;background:#371b13e8;padding:4px 2px;font:400 21px/1.1 var(--brush);box-shadow:inset 0 0 0 1.5px #fff3dc40}
+.dan small{display:block;font:700 13px/1.25 var(--body);color:var(--kin)}
+.dan button:disabled{opacity:.45;cursor:default}
+.dan button[aria-pressed=true]{background:var(--paper);color:#2a120a}.dan button[aria-pressed=true] small{color:#8a4a00}
+.seg{display:grid;grid-template-columns:1fr 1fr;width:100%;max-width:430px;border-radius:8px;overflow:hidden;box-shadow:inset 0 0 0 1.5px #fff3dc40;background:#371b13e8}
+.seg button{background:none;min-height:46px;font-size:17px}.seg button[aria-pressed=true]{background:var(--kin);color:#2a120a}
+.go{width:100%;max-width:430px;min-height:60px;border-radius:10px;background:var(--shu);color:#fff;font:400 28px/1.1 var(--brush);box-shadow:0 4px 0 #650f08}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #650f08}
+.row{display:flex;justify-content:center;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
+.txt{background:none;color:inherit;min-height:44px;padding:0 6px;text-decoration:underline;text-underline-offset:4px;display:inline-flex;align-items:center}
+#end{justify-content:flex-end;background:linear-gradient(#1d0f0b00 32%,#1d0f0bf2 64%)}
+#end h2{font:400 clamp(34px,10.6vw,48px)/1.15 var(--brush);margin:0;text-shadow:0 3px 12px #000;text-wrap:balance}
+#ml{font:900 46px/1.1 var(--body);color:var(--kin);font-variant-numeric:tabular-nums}
+#why{margin:4px 0 14px!important;max-width:24em;text-wrap:balance}
+</style>
+</head>
+<body>
+<div id="app">
+<canvas id="c" aria-label="ハクサイの輪切りを横に払って抜くゲーム画面"></canvas>
+<div id="hud" hidden>
+ <span id="lv"></span><div id="beer"><i></i><b></b></div>
+ <button id="snd" aria-label="音の切り替え"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path class="on" d="M16.5 8.5a5 5 0 0 1 0 7M19 6a8.500 8.500 0 0 1 0 12"/><path class="mute" d="m17 9.500 5 5m0-5-5 5"/></svg></button>
+ <button id="quit" aria-label="やめて段を選ぶ"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+</div>
+<div id="tip" aria-live="polite"></div>
+<section class="ov" id="title">
+ <h1><small>ハクサイ</small>だるま落とし</h1>
+ <p>桃のビールを、こぼさず下まで</p>
+ <div class="sp"></div>
+ <div class="seg" role="group" aria-label="難しさ"><button data-m="0">ふつう</button><button data-m="1">鬼</button></div>
+ <div class="dan" id="dan" role="group" aria-label="段を選ぶ"></div>
+ <button class="go" id="go">はじめる</button>
+ <a class="txt" href="../shogatsu/">ほかの正月ゲーム</a>
+</section>
+<section class="ov" id="end" hidden>
+ <h2 id="et"></h2><div id="ml"></div><p id="why"></p>
+ <button class="go" id="next"></button>
+ <div class="row"><button class="txt" id="again">この段をもう一度</button><button class="txt" id="menu">段を選ぶ</button><button class="txt" id="share">結果を送る</button></div>
+</section>
+</div>
+<script src="sim.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
